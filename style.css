@@ -185,3 +185,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.01em}
   *{animation:none!important;transition:none!important}
   .reveal,.card{opacity:1;transform:none}
 }
+
+/* ---------- Avis (Boutique connectée) ---------- */
+.reviews{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,3rem)}
+.stars{color:var(--camel);letter-spacing:.12em;font-size:.95rem}
+.stars .off{color:var(--sable)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;max-width:1200px;margin:0 auto}
+.review{background:var(--ivoire);padding:1.8rem 1.7rem;border-top:1px solid var(--camel);display:flex;flex-direction:column;gap:.8rem}
+.review header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem}
+.review header strong{font-family:var(--serif);font-size:1.35rem;font-weight:500}
+.review time{color:var(--taupe);font-size:.78rem;margin-left:auto}
+.review>p{margin:0;color:var(--encre)}
+.reply{border-left:2px solid var(--sable);padding:.2rem 0 .2rem 1rem;margin-top:auto}
+.reply span{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:.3rem}
+.reply p{margin:0;color:var(--doux);font-size:.95rem}
+.rv-note{text-align:center;color:var(--taupe);font-size:.78rem;margin:2rem 0 0}
