@@ -1,0 +1,8 @@
+Maison Vérone – site de démonstration
+
+Pour ouvrir le site : double-cliquez sur « index.html ». Il s'ouvre dans votre navigateur (Safari ou Chrome).
+Faites défiler doucement : la Veste Vérone s'assemble, puis la collection apparaît.
+
+- Le chat de l'assistant (bulle en bas à droite et boutons « Mettre de côté ») a besoin d'internet.
+- Pour mettre la vidéo Kling : nommez-la « veste-verone.mp4 » et placez-la dans le dossier « images ». Le site l'utilise tout seul.
+- Toutes les pièces sont fictives (visuels générés par IA) et ne sont pas en vente.

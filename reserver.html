@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mettre de côté · Maison Vérone</title>
+<meta name="description" content="Maison Vérone : prêt-à-porter femme et créateurs, Haut-Marais, Paris 3e.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="nav is-solid">
+  <a href="index.html" class="nav-logo" aria-label="Maison Vérone, accueil">
+    <span class="nl-small">Maison</span><span class="nl-big">Vérone</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#veste">La pièce phare</a>
+    <a href="index.html#collection">Collection</a>
+    <a href="index.html#maison">La Maison</a>
+    <a href="index.html#services">Services</a>
+    <a href="contact.html">Nous rendre visite</a>
+  </nav>
+  <a class="nav-cta" href="contact.html">Écrivez-nous</a>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow" id="eyebrow">Mise de côté 48 h</p>
+    <h1 id="titre">Mettre une pièce de côté</h1>
+    <p id="intro">La pièce vous attend en boutique pendant 48 h. Laissez-nous vos coordonnées : nous vérifions la disponibilité et nous vous répondons par email.</p>
+  </div>
+  <div class="two-col" id="etape-form">
+    <div>
+      <img class="piece-photo" id="photo" alt="">
+      <p class="piece-nom" id="nom"></p>
+      <p class="piece-desc" id="desc"></p>
+      <p class="note">Paiement en boutique, au moment de l'essayage. Sans réponse de votre part, la pièce retourne en rayon après 48 h.</p>
+    </div>
+    <form class="panel form" id="form" novalidate>
+      <h2 id="form-titre">Vos coordonnées</h2>
+      <label for="piece">La pièce</label>
+      <select id="piece" name="piece"></select>
+      <div id="bloc-taille"><label for="taille">Votre taille</label><select id="taille" name="taille"></select></div>
+      <label for="prenom">Votre prénom</label>
+      <input id="prenom" name="prenom" autocomplete="given-name" required>
+      <label for="email">Votre email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Un mot pour la boutique (facultatif)</label>
+      <textarea id="message" name="message" placeholder="Une couleur, une question, un créneau pour l'essayage…"></textarea>
+      <input class="hp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="accord"><input type="checkbox" id="accord" required> J'accepte que Maison Vérone utilise mon email pour me répondre au sujet de cette demande.</label>
+      <button class="btn" type="submit" id="envoyer">Confirmer la mise de côté</button>
+      <p class="erreur" id="erreur" role="alert"></p>
+    </form>
+  </div>
+  <div class="merci" id="etape-merci" hidden>
+    <p class="ok">✦</p>
+    <h2>Merci, <span id="merci-prenom"></span></h2>
+    <p id="merci-texte"></p>
+    <p class="note">Pensez à regarder vos indésirables si notre email tarde à arriver.</p>
+    <a class="back" href="index.html#collection">Retour à la collection</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <p class="foot-logo">Maison <em>Vérone</em></p>
+  <p>Le style a sa maison · Prêt-à-porter &amp; créateurs · Haut-Marais, Paris 3e</p>
+</footer>
+<script src="catalogue.js"></script>
+<script>
+(function () {
+  var MV = window.MV, q = new URLSearchParams(location.search);
+  var sel = document.getElementById("piece"), taille = document.getElementById("taille");
+  MV.pieces.forEach(function (p) { var o = document.createElement("option"); o.value = p.id; o.textContent = p.nom; sel.appendChild(o); });
+  if (q.get("piece")) sel.value = q.get("piece");
+  function maj() {
+    var p = MV.pieces.find(function (x) { return x.id === sel.value; }) || MV.pieces[0];
+    var fleur = p.cat === "fleurs";
+    document.getElementById("photo").src = p.img || ("images/collection/" + p.id + ".jpg");
+    document.getElementById("photo").alt = p.nom;
+    document.getElementById("nom").textContent = p.nom;
+    document.getElementById("desc").textContent = p.desc;
+    document.getElementById("eyebrow").textContent = fleur ? "Commande de fleurs" : "Mise de côté 48 h";
+    document.getElementById("titre").textContent = fleur ? "Commander à la boutique" : "Mettre une pièce de côté";
+    document.getElementById("intro").textContent = fleur ? "Dites-nous quand vous souhaitez passer : la boutique prépare votre bouquet et vous confirme par email." : "La pièce vous attend en boutique pendant 48 h. Laissez-nous vos coordonnées : nous vérifions la disponibilité et nous vous répondons par email.";
+    document.getElementById("envoyer").textContent = fleur ? "Envoyer ma commande" : "Confirmer la mise de côté";
+    var t = MV.tailles[p.cat] || [];
+    document.getElementById("bloc-taille").hidden = p.sansTaille || !t.length;
+    taille.innerHTML = '<option value="">Choisir</option>' + t.map(function (x) { return '<option>' + x + '</option>'; }).join("");
+  }
+  sel.addEventListener("change", maj); maj();
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = MV.pieces.find(function (x) { return x.id === sel.value; });
+    var f = e.target, err = document.getElementById("erreur"), btn = document.getElementById("envoyer");
+    var besoinTaille = !document.getElementById("bloc-taille").hidden;
+    if (!f.prenom.value.trim()) { err.textContent = "Indiquez votre prénom."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { err.textContent = "Vérifiez votre adresse email."; return; }
+    if (besoinTaille && !taille.value) { err.textContent = "Choisissez votre taille."; return; }
+    if (!document.getElementById("accord").checked) { err.textContent = "Cochez la case pour que la boutique puisse vous répondre."; return; }
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Envoi…";
+    fetch(MV.formulaire, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      client: MV.client, type: p.cat === "fleurs" ? "commande" : "mise de côté", piece: p.nom, taille: besoinTaille ? taille.value : "",
+      prenom: f.prenom.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), site_web: f.site_web.value }) })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () {
+        document.getElementById("etape-form").hidden = true;
+        document.querySelector(".page-head").hidden = true;
+        document.getElementById("merci-prenom").textContent = f.prenom.value.trim();
+        document.getElementById("merci-texte").textContent = (p.cat === "fleurs" ? "Votre commande « " + p.nom + " » est bien transmise à la boutique." : "Votre demande de mise de côté pour « " + p.nom + " »" + (besoinTaille ? " en " + taille.value : "") + " est bien transmise à la boutique.") + " Nous vérifions et nous vous répondons par email à " + f.email.value.trim() + " sous 48 h.";
+        document.getElementById("etape-merci").hidden = false; window.scrollTo(0, 0);
+      })
+      .catch(function () { err.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à " + MV.email + "."; btn.disabled = false; btn.textContent = "Réessayer"; });
+  });
+})();
+</script>
+<script src="assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nous écrire · Maison Vérone</title>
+<meta name="description" content="Maison Vérone : prêt-à-porter femme et créateurs, Haut-Marais, Paris 3e.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="nav is-solid">
+  <a href="index.html" class="nav-logo" aria-label="Maison Vérone, accueil">
+    <span class="nl-small">Maison</span><span class="nl-big">Vérone</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#veste">La pièce phare</a>
+    <a href="index.html#collection">Collection</a>
+    <a href="index.html#maison">La Maison</a>
+    <a href="index.html#services">Services</a>
+    <a href="contact.html">Nous rendre visite</a>
+  </nav>
+  <a class="nav-cta" href="contact.html">Écrivez-nous</a>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow">Écrivez-nous</p>
+    <h1>Nous écrire</h1>
+    <p>Une question sur une pièce, une taille, un essayage ? Écrivez-nous, ou passez nous voir rue de Saintonge.</p>
+  </div>
+  <div class="two-col">
+    <iframe class="map" title="Plan : Maison Vérone, rue de Saintonge, Paris 3e" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Rue%20de%20Saintonge%2C%2075003%20Paris&z=16&output=embed"></iframe>
+    <div class="panel">
+      <h2>Maison Vérone</h2>
+      <dl class="infos">
+        <dt>Adresse</dt><dd>Rue de Saintonge<br>Haut-Marais, 75003 Paris</dd>
+        <dt>Horaires</dt><dd>Du mardi au samedi, 11 h à 19 h 30<br>Dimanche, 14 h à 19 h<br>Fermé le lundi</dd>
+        <dt>Accès</dt><dd>Métro Filles du Calvaire ou Saint-Sébastien–Froissart (ligne 8), Temple (ligne 3)</dd>
+        <dt>Email</dt><dd><span id="mail-texte"></span> <button type="button" class="copier" id="copier">Copier</button></dd>
+      </dl>
+      <div class="contact-actions">
+        <a class="btn" href="#ecrire">Nous écrire</a>
+        <a class="btn btn-ghost" id="btn-insta" target="_blank" rel="noopener" href="#">Instagram</a>
+        <a class="btn btn-ghost" id="btn-fb" target="_blank" rel="noopener" href="#">Facebook</a>
+      </div>
+      <p class="note">Vous préférez une réponse tout de suite ? Notre assistant vous répond à toute heure, en bas à droite.</p>
+    </div>
+  </div>
+  <form class="panel form" id="ecrire" novalidate style="max-width:720px;margin:3rem auto 0">
+    <h2 id="form-titre">Nous écrire</h2>
+    <p>La boutique vous répond par email, en général sous 48 h.</p>
+    <label for="prenom">Votre prénom</label>
+    <input id="prenom" name="prenom" autocomplete="given-name" required>
+    <label for="email">Votre email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Votre message</label>
+    <textarea id="message" name="message" required placeholder="Une question sur une pièce, une taille, un essayage…"></textarea>
+    <input class="hp" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="accord"><input type="checkbox" id="accord" required> J'accepte que Maison Vérone utilise mon email pour me répondre.</label>
+    <button class="btn" type="submit" id="envoyer">Envoyer mon message</button>
+    <p class="erreur" id="erreur" role="alert"></p>
+  </form>
+  <div class="merci" id="merci" hidden style="margin-top:3rem">
+    <p class="ok">✦</p>
+    <h2>Merci, <span id="merci-prenom"></span></h2>
+    <p>Votre message est bien arrivé à la boutique. Nous vous répondons par email à <span id="merci-email"></span>.</p>
+    <p class="note">Pensez à regarder vos indésirables si notre réponse tarde à arriver.</p>
+  </div>
+  <div style="text-align:center"><a class="back" href="index.html">Retour à l'accueil</a></div>
+</main>
+
+<footer class="foot">
+  <p class="foot-logo">Maison <em>Vérone</em></p>
+  <p>Le style a sa maison · Prêt-à-porter &amp; créateurs · Haut-Marais, Paris 3e</p>
+</footer>
+<script src="catalogue.js"></script>
+<script>
+(function () {
+  var MV = window.MV;
+  document.getElementById("mail-texte").textContent = MV.email;
+  document.getElementById("copier").addEventListener("click", function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(MV.email) : Promise.reject()).then(function () { b.textContent = "Copiée ✓"; }, function () { b.textContent = "Sélectionnez l'adresse"; });
+    setTimeout(function () { b.textContent = "Copier"; }, 2500);
+  });
+  document.getElementById("ecrire").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = document.getElementById("erreur"), btn = document.getElementById("envoyer");
+    if (!f.prenom.value.trim()) { err.textContent = "Indiquez votre prénom."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { err.textContent = "Vérifiez votre adresse email."; return; }
+    if (!f.message.value.trim()) { err.textContent = "Écrivez votre message."; return; }
+    if (!document.getElementById("accord").checked) { err.textContent = "Cochez la case pour que la boutique puisse vous répondre."; return; }
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Envoi…";
+    fetch(MV.formulaire, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      client: MV.client, type: "message", piece: "", prenom: f.prenom.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), site_web: f.site_web.value }) })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () {
+        f.hidden = true;
+        document.getElementById("merci-prenom").textContent = f.prenom.value.trim();
+        document.getElementById("merci-email").textContent = f.email.value.trim();
+        document.getElementById("merci").hidden = false;
+      })
+      .catch(function () { err.textContent = "L'envoi n'a pas fonctionné. Réessayez dans un instant."; btn.disabled = false; btn.textContent = "Réessayer"; });
+  });
+  document.getElementById("btn-insta").href = MV.instagram;
+  if (MV.facebook) document.getElementById("btn-fb").href = MV.facebook; else document.getElementById("btn-fb").hidden = true;
+})();
+</script>
+<script src="assistant.js"></script>
+</body>
+</html>

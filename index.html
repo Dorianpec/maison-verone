@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Vérone – Le style a sa maison</title>
+<meta name="description" content="Maison Vérone : prêt-à-porter femme et créateurs, Haut-Marais, Paris 3e.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#haut" class="nav-logo" aria-label="Maison Vérone, retour en haut">
+    <span class="nl-small">Maison</span><span class="nl-big">Vérone</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#veste">La pièce phare</a>
+    <a href="#collection">Collection</a>
+    <a href="#maison">La Maison</a>
+    <a href="#services">Services</a>
+    <a href="#visite">Nous rendre visite</a>
+  </nav>
+  <a class="nav-cta" href="contact.html">Écrivez-nous</a>
+</header>
+
+<main id="haut">
+
+  <!-- ===== HERO : la veste qui s'assemble au défilement ===== -->
+  <section class="hero" id="veste">
+    <div class="hero-sticky">
+      <div class="hero-media" id="heroMedia">
+        <img src="images/veste-debut.jpg" alt="La Veste Vérone en pièces détachées : dos, devants, manches, col, poches et boutons en corne" class="hm-layer hm-start" id="hmStart">
+        <img src="images/veste-fin.jpg" alt="La Veste Vérone assemblée, blazer croisé camel" class="hm-layer hm-end" id="hmEnd">
+        <canvas class="hm-layer hm-video" id="hmCanvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero-intro" id="heroIntro">
+        <div class="logo-ring">
+          <span class="lr-a">Maison</span>
+          <span class="lr-b">Vérone</span>
+          <span class="lr-a">Paris</span>
+        </div>
+        <p class="hero-tag">Le style a sa maison</p>
+        <p class="scroll-hint"><span>Faites défiler</span><i></i></p>
+      </div>
+
+      <ol class="hero-steps" id="heroSteps">
+        <li data-from="0.12" data-to="0.32"><span class="num">01</span><h3>La laine</h3><p>Laine et cachemire, tissés en Italie. Douce, légère, chaude sans être lourde.</p></li>
+        <li data-from="0.32" data-to="0.52"><span class="num">02</span><h3>La coupe</h3><p>Croisée, légèrement ample, épaules naturelles. Sur une maille comme sur une robe.</p></li>
+        <li data-from="0.52" data-to="0.7"><span class="num">03</span><h3>La doublure</h3><p>Soie crème, pour qu'elle glisse et respire.</p></li>
+        <li data-from="0.7" data-to="0.82"><span class="num">04</span><h3>Les finitions</h3><p>Revers piqués à la main, six boutons en corne véritable.</p></li>
+      </ol>
+
+      <div class="hero-final" id="heroFinal">
+        <p class="eyebrow">Notre pièce phare</p>
+        <h1>La Veste Vérone</h1>
+        <p class="hf-sub">Blazer croisé · laine &amp; cachemire camel</p>
+        <div class="hf-actions">
+          <a class="btn" href="reserver.html?piece=veste-verone" target="_blank" rel="noopener">Mettre de côté 48 h</a>
+          <a class="btn btn-ghost" href="#collection">Voir la collection</a>
+        </div>
+      </div>
+
+      <div class="hero-progress"><i id="heroBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== Bandeau défilant ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Le style a sa maison</span><span>✦</span><span>Prêt-à-porter &amp; créateurs</span><span>✦</span><span>Haut-Marais · Paris 3e</span><span>✦</span><span>Mise de côté 48 h</span><span>✦</span>
+      <span>Le style a sa maison</span><span>✦</span><span>Prêt-à-porter &amp; créateurs</span><span>✦</span><span>Haut-Marais · Paris 3e</span><span>✦</span><span>Mise de côté 48 h</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- ===== Manifeste ===== -->
+  <section class="manifesto">
+    <p class="eyebrow reveal">La Maison</p>
+    <p class="big-quote reveal">Des pièces calmes, bien coupées, faites pour durer.<br><em>Une boutique où l'on prend le temps.</em></p>
+  </section>
+
+  <!-- ===== Collection ===== -->
+  <section class="collection" id="collection">
+    <div class="section-head">
+      <p class="eyebrow reveal">Automne – Hiver</p>
+      <h2 class="reveal">La collection</h2>
+      <p class="section-sub reveal">Crème, sable, camel et taupe. Des pièces qui se répondent.</p>
+    </div>
+
+    <div class="filters reveal" role="tablist" aria-label="Filtrer la collection">
+      <button class="filter is-on" data-f="tout">Tout</button>
+      <button class="filter" data-f="manteaux">Manteaux</button>
+      <button class="filter" data-f="hauts">Mailles &amp; chemises</button>
+      <button class="filter" data-f="pantalons">Pantalons</button>
+      <button class="filter" data-f="chaussures">Chaussures &amp; sacs</button>
+      <button class="filter" data-f="fleurs">Fleurs</button>
+    </div>
+
+    <div class="grid" id="grid"><!-- rempli par script.js --></div>
+  </section>
+
+  <!-- ===== La Maison (parallaxe) ===== -->
+  <section class="house" id="maison">
+    <div class="house-media">
+      <img src="images/veste-debut.jpg" alt="" class="parallax" data-speed="0.12">
+    </div>
+    <div class="house-text">
+      <p class="eyebrow reveal">L'atelier d'esprit</p>
+      <h2 class="reveal">Chaque pièce raconte<br>comment elle est faite.</h2>
+      <p class="reveal">Rue de Saintonge, dans le Haut-Marais, Maison Vérone réunit une sélection de prêt-à-porter femme et de jeunes créateurs. Des matières nobles, des coupes nettes, une palette douce. Et toujours un bouquet frais sur le comptoir.</p>
+      <a href="#visite" class="link-line reveal">Nous rendre visite</a>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="services" id="services">
+    <div class="section-head">
+      <p class="eyebrow reveal">À votre service</p>
+      <h2 class="reveal">Simple, rapide, attentionné</h2>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="svc-ico">48 h</span>
+        <h3>Mise de côté</h3>
+        <p>Une pièce vous plaît ? Elle vous attend en boutique pendant 48 h. Il suffit d'écrire votre prénom, votre email et la taille.</p>
+        <a class="link-line" href="reserver.html" target="_blank" rel="noopener">Mettre une pièce de côté</a>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-ico">24/7</span>
+        <h3>Une réponse à toute heure</h3>
+        <p>Sur ce site, sur Instagram ou sur Messenger, l'assistant de la Maison vous répond tout de suite, même le dimanche soir.</p>
+        <button class="link-line" data-chat="Bonjour, j'ai une question.">Poser une question</button>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-ico">✦</span>
+        <h3>Échange &amp; remboursement</h3>
+        <p>Une pièce ne vous va pas ? Racontez-nous, envoyez une photo si vous le souhaitez, et nous étudions votre demande.</p>
+        <button class="link-line" data-chat="Bonjour, j'aimerais faire une demande de remboursement.">Faire une demande</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Moodboard défilant ===== -->
+  <section class="mood">
+    <div class="mood-row" data-dir="1"></div>
+    <div class="mood-row" data-dir="-1"></div>
+  </section>
+
+  <!-- ===== Visite ===== -->
+  <section class="visit" id="visite">
+    <div class="visit-card reveal">
+      <div class="logo-ring small">
+        <span class="lr-a">Maison</span>
+        <span class="lr-b">Vérone</span>
+        <span class="lr-a">Paris</span>
+      </div>
+      <h2>Nous rendre visite</h2>
+      <p>Rue de Saintonge<br>Haut-Marais, Paris 3e</p>
+      <p class="hours">Du mardi au samedi, 11 h – 19 h 30<br>Dimanche, 14 h – 19 h</p>
+      <div class="hf-actions">
+        <a class="btn" href="contact.html">Écrire à la Maison</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/maisonverone.paris/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-logo">Maison <em>Vérone</em></p>
+  <p>Le style a sa maison · Prêt-à-porter &amp; créateurs · Haut-Marais, Paris 3e</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="catalogue.js"></script>
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+</body>
+</html>
