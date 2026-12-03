@@ -19,6 +19,14 @@
   // Sur une adresse partagée (*.pages.dev, *.github.io...), Crisp doit poser son cookie sur l'adresse exacte du site,
   // sinon le navigateur le refuse et la conversation ne s'ouvre jamais.
   if (location.hostname.indexOf(".") > -1) window.CRISP_COOKIE_DOMAIN = location.hostname;
+  // QR code vitrine ou comptoir (Boutique connectée) : ?assistant=1&source=vitrine ouvre directement l'assistant
+  // et note d'où vient la personne (segment Crisp « qr-vitrine » ou « qr-comptoir », compté dans le rapport).
+  var q = new URLSearchParams(location.search);
+  if (q.get("assistant") === "1") {
+    var src = (q.get("source") || "qr").replace(/[^a-z0-9-]/gi, "").slice(0, 20);
+    window.$crisp.push(["set", "session:segments", [["qr-" + src]]]);
+    window.$crisp.push(["on", "session:loaded", function () { window.$crisp.push(["do", "chat:show"]); window.$crisp.push(["do", "chat:open"]); }]);
+  }
   var s = document.createElement("script"); s.src = "https://client.crisp.chat/l.js"; s.async = 1;
   document.getElementsByTagName("head")[0].appendChild(s);
 })();
